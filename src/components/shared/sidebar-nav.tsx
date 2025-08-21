@@ -57,15 +57,16 @@ export function SidebarNav() {
         <SidebarMenu className="mt-8">
           {menuItems.map((item) => (
             <SidebarMenuItem key={item.href}>
-              <Link href={item.href} legacyBehavior passHref>
-                <SidebarMenuButton
-                  isActive={pathname === item.href}
-                  className="text-base"
-                >
+              <SidebarMenuButton
+                asChild
+                isActive={pathname === item.href}
+                className="text-base"
+              >
+                <Link href={item.href}>
                   <item.icon />
                   <span>{item.label}</span>
-                </SidebarMenuButton>
-              </Link>
+                </Link>
+              </SidebarMenuButton>
             </SidebarMenuItem>
           ))}
         </SidebarMenu>
